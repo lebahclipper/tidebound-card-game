@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound — a tide-shifting card duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- harbour backdrop decorations -->
+  <div class="waves" aria-hidden="true"></div>
+  <div class="harbour-lights" aria-hidden="true"></div>
+
+  <!-- ======= duel table ======= -->
+  <section id="table" class="screen">
+    <header id="topbar">
+      <div class="fighter rival">
+        <div class="fighter-head">
+          <span class="avatar rival-avatar">⚓</span>
+          <div>
+            <div class="fighter-name">Harbour Rival</div>
+            <div class="fighter-sub" id="rival-hand-count">5 cards in hand</div>
+          </div>
+          <div class="hp-num" id="rival-hp-num">20</div>
+        </div>
+        <div class="hp-bar"><div class="hp-fill rival-fill" id="rival-hp-fill"></div></div>
+        <div class="rival-hand" id="rival-hand"></div>
+      </div>
+
+      <div id="tide-panel">
+        <div class="tide-title">🌊 THE TIDE</div>
+        <div id="tide-meter"></div>
+        <div id="tide-label">Low tide</div>
+        <div id="current-suit"></div>
+      </div>
+
+      <div class="fighter player-side">
+        <div class="fighter-head">
+          <span class="avatar player-avatar">🧭</span>
+          <div>
+            <div class="fighter-name">You</div>
+            <div class="fighter-sub" id="deck-count">Deck: 30</div>
+          </div>
+          <div class="hp-num" id="player-hp-num">20</div>
+        </div>
+        <div class="hp-bar"><div class="hp-fill player-fill" id="player-hp-fill"></div></div>
+        <div class="round-box">
+          <span id="round-label">Round 1</span>
+          <span class="dot">•</span>
+          <span id="score-label">Rounds won 0 – 0</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="arena">
+      <div class="slot rival-slot">
+        <div class="slot-label">Rival plays</div>
+        <div class="slot-card" id="rival-slot"></div>
+      </div>
+      <div id="versus">
+        <div class="vs-badge">VS</div>
+        <div id="message">Pick a card, then press Play Card.</div>
+      </div>
+      <div class="slot player-slot">
+        <div class="slot-label">You play</div>
+        <div class="slot-card" id="player-slot"></div>
+      </div>
+      <div id="floaters"></div>
+    </div>
+
+    <div id="log" aria-live="polite"></div>
+
+    <footer id="controls">
+      <div id="hand"></div>
+      <div id="buttons">
+        <button id="play-btn" class="btn primary" disabled>▶ Play Card</button>
+        <button id="how-btn" class="btn">? How to Play</button>
+        <button id="restart-btn" class="btn">↻ Restart</button>
+        <div class="keys-hint">← → select · Enter play · R rematch</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ======= title screen ======= -->
+  <section id="title-screen" class="screen overlay">
+    <div class="title-card">
+      <div class="title-kicker">⚓ &nbsp;A HARBOUR CARD DUEL&nbsp; 🌊</div>
+      <h1>TIDEBOUND</h1>
+      <p class="tagline">Every card has two faces — the tide decides which one fights.</p>
+      <div id="title-cards"></div>
+      <div class="title-rules">
+        <span>🃏 40-card deck</span><span>❤️ 20 HP each</span>
+        <span>🌊 Tide flips card values</span><span>✨ Current suit +2</span>
+      </div>
+      <div class="title-buttons">
+        <button id="start-btn" class="btn primary big">▶ Start Duel</button>
+        <button id="title-how-btn" class="btn big">? How to Play</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= end screen ======= -->
+  <section id="end-screen" class="screen overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-icon">🏆</div>
+      <h1 id="end-title">VICTORY!</h1>
+      <p class="tagline" id="end-text">The harbour is yours.</p>
+      <div id="end-stats"></div>
+      <div class="title-buttons">
+        <button id="rematch-btn" class="btn primary big">↻ Rematch</button>
+        <button id="end-title-btn" class="btn big">Title Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= how to play ======= -->
+  <section id="how-screen" class="screen overlay hidden">
+    <div class="title-card how-card">
+      <h2>How to Play</h2>
+      <ul class="how-list">
+        <li>🌊 <b>The tide moves every round:</b> Low → Rising → Mid → Falling → High → back down. The meter shows where it goes next, so plan ahead.</li>
+        <li>🃏 <b>Every card has two values.</b> At <b>Low</b> tide a card fights with its Low value; at <b>High</b> tide with its High value (11 − Low). In between, the value slides toward the other face — mid tide pulls every card to 6.</li>
+        <li>✨ <b>One suit rides the current</b> each round and gets <b>+2</b>. The current suit rotates and is always shown.</li>
+        <li>⚔️ Each round you and the rival reveal one card. The higher active value wins; the <b>difference is damage</b> to the loser. A tie deals no damage.</li>
+        <li>❤️ Both duelists start at <b>20 HP</b>, hold 5 cards and draw 1 each round (max 7). Drop the rival to 0 HP to win — if the deck runs out, higher HP wins.</li>
+        <li>⌨️ Click a card then <b>Play Card</b> (or double-click). Keys: ←/→ select, Enter play, R rematch.</li>
+      </ul>
+      <button id="how-close-btn" class="btn primary big">Got it!</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
